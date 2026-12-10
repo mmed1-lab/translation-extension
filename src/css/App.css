@@ -1,0 +1,327 @@
+:root {
+  --sage: #9CAF88;
+  --cream: #F7F5EF;
+  --coral: #E8412C;
+
+  /* shades derived from the three colors */
+  --ink: color-mix(in srgb, var(--sage) 30%, #000);
+  --ink-soft: color-mix(in srgb, var(--sage) 55%, #000);
+  --sage-soft: color-mix(in srgb, var(--sage) 20%, var(--cream));
+  --line: color-mix(in srgb, var(--sage) 40%, var(--cream));
+  --coral-soft: color-mix(in srgb, var(--coral) 10%, var(--cream));
+
+  --radius: 14px;
+  --shadow: 0 1px 2px color-mix(in srgb, var(--sage) 25%, transparent),
+    0 8px 24px -12px color-mix(in srgb, var(--sage) 45%, transparent);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--sage-soft);
+  color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Layout ---------- */
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 320px;
+  padding: 16px;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 2px 6px;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--sage);
+  color: var(--cream);
+  font-size: 24px;
+  font-weight: 700;
+  box-shadow: 0 6px 14px -6px var(--sage);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.subtitle {
+  margin: 1px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Form fields ---------- */
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 400;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.6;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: color-mix(in srgb, var(--sage) 85%, var(--cream));
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--sage);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sage) 30%, transparent);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.99);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sage) 40%, transparent);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  background: var(--coral);
+  color: var(--cream);
+  box-shadow: 0 8px 16px -8px var(--coral);
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--coral) 88%, #000);
+}
+
+.btn.secondary {
+  background: var(--sage);
+  color: var(--ink);
+}
+
+.btn.secondary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--sage) 88%, #000);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.btn.ghost:hover:not(:disabled) {
+  background: var(--sage-soft);
+  color: var(--ink);
+}
+
+.btn.small {
+  padding: 5px 10px;
+  font-size: 12.5px;
+  border-radius: 8px;
+}
+
+/* form submit button fills the width */
+form.card > .btn.primary {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions .btn {
+  flex: 1;
+}
+
+/* ---------- Hints & errors ---------- */
+.hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-soft);
+  opacity: 0.85;
+}
+
+.error {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--coral-soft);
+  color: var(--coral);
+  border: 1px solid color-mix(in srgb, var(--coral) 35%, var(--cream));
+  border-left: 4px solid var(--coral);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- Result ---------- */
+.result-card {
+  border-top: 4px solid var(--sage);
+  animation: rise 0.25s ease-out;
+}
+
+.result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.result-head > span {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.result-head > div {
+  display: flex;
+  gap: 2px;
+}
+
+.result {
+  padding: 12px 14px;
+  background: var(--sage-soft);
+  border-radius: 10px;
+  color: var(--ink);
+  font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+  font-size: 20px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---------- Loading states ---------- */
+.skeleton {
+  height: 72px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--sage-soft) 25%,
+    var(--line) 50%,
+    var(--sage-soft) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid color-mix(in srgb, var(--cream) 40%, transparent);
+  border-top-color: var(--cream);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 8px;
+}
